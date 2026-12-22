@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aj-studio-uy.pages.dev/sitemap.xml
