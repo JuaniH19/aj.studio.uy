@@ -280,10 +280,13 @@
       }));
     }
 
+    // Fotos de cada profesional (si no hay, se muestra la inicial)
+    const FOTOS_PRO = { julieta: '/img/pro-julieta.webp' };
+
     function paso2() {
       const pros = estado.servicio.profesionales.map(id => cfg.profesionales.find(p => p.id === id)).filter(Boolean);
       const op = (id, n, d, inicial) => `<li><button type="button" class="opcion" data-id="${id}" aria-pressed="${estado.pro === id}">
-        <span class="mini" aria-hidden="true">${esc(inicial)}</span><span><span class="t">${esc(n)}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</span><span class="meta">→</span></button></li>`;
+        <span class="mini" aria-hidden="true">${FOTOS_PRO[id] ? `<img src="${FOTOS_PRO[id]}" alt="" width="240" height="288">` : esc(inicial)}</span><span><span class="t">${esc(n)}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</span><span class="meta">→</span></button></li>`;
       marco(`${titulo(t('p2'))}<p class="bajada">${esc(t('p2b'))}</p>
         <ul class="opciones">${pros.map(p => op(p.id, p.nombre, '', p.nombre[0])).join('')}${op('cualquiera', t('cualquiera'), t('cualquieraD'), '✦')}</ul>`);
       $$('.opcion', raiz).forEach(b => b.addEventListener('click', () => {
