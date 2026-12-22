@@ -281,7 +281,7 @@
     }
 
     // Fotos de cada profesional (si no hay, se muestra la inicial)
-    const FOTOS_PRO = { julieta: '/img/pro-julieta.webp' };
+    const FOTOS_PRO = { andrea: '/img/pro-andrea.webp', julieta: '/img/pro-julieta.webp' };
 
     function paso2() {
       const pros = estado.servicio.profesionales.map(id => cfg.profesionales.find(p => p.id === id)).filter(Boolean);
