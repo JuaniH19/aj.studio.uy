@@ -12,8 +12,8 @@
     {
       "binding": "DB",
       "database_name": "aj-reservas",
-      // Reemplazar por el id que devuelve: npx wrangler d1 create aj-reservas
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Sin database_id: al publicar, wrangler crea la base "aj-reservas" sola y la conecta.
+      // El Worker crea las tablas la primera vez que se usa.
       "migrations_dir": "migrations"
     }
   ],

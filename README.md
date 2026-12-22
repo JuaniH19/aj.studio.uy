@@ -13,19 +13,13 @@ El sitio (en `public/`) es estático, sin compilación. Las reservas online corr
 
 ## Publicar en Cloudflare
 
-Una sola vez:
+El repo está conectado a Cloudflare (Workers → aj-studio-uy → Builds): cada push a `main` se publica solo.
 
-1. `npm install`
-2. `npx wrangler login`
-3. `npx wrangler d1 create aj-reservas` y copiar el `database_id` que devuelve en `wrangler.jsonc` (reemplaza los ceros).
-4. `npm run db:remota` (crea las tablas, las dos profesionales y los servicios).
-5. `npm run deploy`
-6. Crear el usuario de cada una para el panel:
-   `npm run usuario -- andrea "Andrea" "una-contraseña-larga" --remote`
-   `npm run usuario -- julieta "Julieta" "otra-contraseña-larga" --remote`
-7. Opcional, avisos por correo con [Resend](https://resend.com): `npx wrangler secret put RESEND_API_KEY`, y en `wrangler.jsonc` → `vars`: `REMITENTE` (por ej. `AJ Aesthetic Clinic <turnos@su-dominio>`) y `AVISO_EMAIL` (adonde llega el aviso de cada reserva). Sin esto, todo funciona igual y los turnos se ven en el panel.
+- **Base de datos:** no hay que crearla a mano. En el primer deploy, wrangler crea la base D1 `aj-reservas` y la conecta (por eso `wrangler.jsonc` no lleva `database_id`). Las tablas, las dos profesionales y los servicios se crean solos la primera vez que la web consulta la API.
+- **Usuarios del panel:** en la compu, `npm run usuario -- andrea "Andrea" "una-contraseña-larga" --sql`. Imprime dos líneas de SQL (sin la contraseña, solo su hash): pegarlas en Cloudflare → Storage & databases → D1 → aj-reservas → Console y ejecutar. Lo mismo para Julieta. Sirve también para cambiar una contraseña.
+- **Avisos por correo (opcional)** con [Resend](https://resend.com): en el Worker → Settings → Variables and secrets, agregar el secreto `RESEND_API_KEY`, y en `wrangler.jsonc` → `vars` completar `REMITENTE` (por ej. `AJ Aesthetic Clinic <turnos@su-dominio>`) y `AVISO_EMAIL` (adonde llega el aviso de cada reserva). Sin esto todo funciona igual y los turnos se ven en el panel.
 
-Después, cada cambio se publica con `npm run deploy`.
+Desde la compu, con `npx wrangler login`, también se puede publicar con `npm run deploy` y crear usuarios con `--remote` en vez de `--sql`.
 
 La web queda en `https://aj-studio-uy.<subdominio>.workers.dev` o en un dominio propio (Workers → Settings → Domains). La imagen para compartir, el `canonical`, los datos `ld+json` y el sitemap usan `https://aj-studio-uy.pages.dev`: hay que cambiarlo por la dirección final en `index.html`, `privacidad.html`, `reservar.html`, `robots.txt` y `sitemap.xml`.
 

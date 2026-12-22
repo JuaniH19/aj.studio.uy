@@ -10,6 +10,22 @@ import {
   tramosLibres, iniciosPosibles, entra, gestionable, normalizarCelular
 } from './dominio.js';
 import { avisar } from './avisos.js';
+import ESQUEMA from '../migrations/0001_inicial.sql';
+
+/* La primera vez que el Worker corre contra una base vacía crea las tablas y los datos iniciales.
+   Así el deploy desde GitHub (que crea la base sola) no necesita un paso aparte de migraciones.
+   La migración es idempotente (IF NOT EXISTS / INSERT OR IGNORE). */
+let esquemaListo = null;
+function asegurarEsquema(env) {
+  esquemaListo ??= (async () => {
+    const hay = await env.DB.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'reservas'").first();
+    if (hay) return;
+    const sentencias = ESQUEMA.split('\n').filter(l => !l.trim().startsWith('--')).join('\n')
+      .split(/;\s*(?:\n|$)/).map(x => x.trim()).filter(Boolean);
+    await env.DB.batch(sentencias.map(x => env.DB.prepare(x)));
+  })().catch(e => { esquemaListo = null; throw e; });
+  return esquemaListo;
+}
 
 const ITER = 100000;
 const SESION_DIAS = 30;
@@ -596,6 +612,7 @@ export default {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
+      await asegurarEsquema(env);
       return await api(req, env, ctx);
     } catch (e) {
       if (e instanceof Respuesta) return error(e.status, e.codigo, e.message);
