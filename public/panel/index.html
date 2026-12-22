@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel · A J Aesthetic Clinic</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f5f2">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icono.png">
+<link rel="stylesheet" href="/estilos.css">
+<link rel="stylesheet" href="/reservas.css">
+<link rel="stylesheet" href="/panel/panel.css">
+</head>
+<body class="panel">
+<header class="cabecera solida">
+  <a class="volver" href="/panel/"><img src="/img/logo.webp" alt="" width="40" height="40"><span>Panel</span></a>
+  <span class="quien" id="quien"></span>
+  <button type="button" class="boton boton-chico boton-borde" id="salir" hidden>Salir</button>
+</header>
+
+<main class="panel-main">
+  <!-- Ingreso -->
+  <section id="ingreso" class="ingreso" hidden>
+    <h1>Panel de <em>turnos</em></h1>
+    <p class="bajada">Ingresá con tu usuario y contraseña.</p>
+    <form id="form-ingreso" class="campos">
+      <div class="campo"><label for="i-usuario">Usuario</label><input id="i-usuario" name="usuario" autocomplete="username" autocapitalize="none" required></div>
+      <div class="campo"><label for="i-clave">Contraseña</label><input id="i-clave" name="clave" type="password" autocomplete="current-password" required></div>
+      <p class="aviso-caja error" id="ingreso-error" role="alert" hidden></p>
+      <button class="boton" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="app" hidden>
+    <nav class="pestanas" role="tablist">
+      <button type="button" role="tab" data-tab="agenda" aria-selected="true">Agenda <span class="globo" id="globo" hidden></span></button>
+      <button type="button" role="tab" data-tab="cargar" aria-selected="false">Cargar turno</button>
+      <button type="button" role="tab" data-tab="horarios" aria-selected="false">Horarios</button>
+      <button type="button" role="tab" data-tab="servicios" aria-selected="false">Servicios</button>
+      <button type="button" role="tab" data-tab="bloqueos" aria-selected="false">Días libres</button>
+    </nav>
+
+    <div data-panel="agenda">
+      <div id="nuevas"></div>
+      <div class="dia-nav">
+        <button type="button" class="redondo" id="dia-ant" aria-label="Día anterior">‹</button>
+        <div class="dia-centro"><h2 id="dia-titulo"></h2><button type="button" class="enlace-chico" id="dia-hoy">Hoy</button><input type="date" id="dia-fecha" aria-label="Elegir fecha"></div>
+        <button type="button" class="redondo" id="dia-sig" aria-label="Día siguiente">›</button>
+      </div>
+      <div class="filtro" role="group" aria-label="Profesional" id="filtro"></div>
+      <div id="agenda"></div>
+    </div>
+
+    <div data-panel="cargar" hidden>
+      <h2 class="tit">Cargar un turno</h2>
+      <p class="bajada">Para los turnos que te piden por WhatsApp, teléfono o en persona. No se puede superponer con otro turno ni con un día libre.</p>
+      <form id="form-cargar" class="campos dos">
+        <div class="campo"><label for="c-servicio">Servicio</label><select id="c-servicio" name="servicio" required></select></div>
+        <div class="campo"><label for="c-pro">Con</label><select id="c-pro" name="pro" required></select></div>
+        <div class="campo"><label for="c-fecha">Día</label><input id="c-fecha" name="fecha" type="date" required></div>
+        <div class="campo"><label for="c-hora">Hora</label><input id="c-hora" name="hora" type="time" step="300" required></div>
+        <div class="campo"><label for="c-duracion">Duración (minutos)</label><input id="c-duracion" name="duracion" type="number" min="5" max="600" step="5" required></div>
+        <div class="campo"><label for="c-nombre">Nombre de la clienta</label><input id="c-nombre" name="nombre" required maxlength="80"></div>
+        <div class="campo"><label for="c-celular">Celular <small>(opcional)</small></label><input id="c-celular" name="celular" type="tel" maxlength="20"></div>
+        <div class="campo ancho"><label for="c-nota">Nota <small>(opcional)</small></label><input id="c-nota" name="nota" maxlength="300"></div>
+        <p class="aviso-caja ancho" id="cargar-msg" role="status" hidden></p>
+        <div class="ancho"><button class="boton" type="submit">Guardar turno</button></div>
+      </form>
+    </div>
+
+    <div data-panel="horarios" hidden>
+      <h2 class="tit">Horarios de atención</h2>
+      <p class="bajada">Los días y horas en que cada una atiende. Si un día cortás al mediodía, poné dos franjas (por ejemplo 9:00–13:00 y 15:00–19:00). La web solo ofrece turnos dentro de estos horarios.</p>
+      <div class="filtro" role="group" aria-label="Profesional" id="filtro-horarios"></div>
+      <form id="form-horarios"></form>
+    </div>
+
+    <div data-panel="servicios" hidden>
+      <h2 class="tit">Servicios</h2>
+      <p class="bajada">Un servicio aparece en la web cuando está activo, tiene duración y al menos una profesional que lo haga. El precio es opcional: si lo dejás vacío no se muestra.</p>
+      <div id="servicios"></div>
+    </div>
+
+    <div data-panel="bloqueos" hidden>
+      <h2 class="tit">Días libres y bloqueos</h2>
+      <p class="bajada">Vacaciones, feriados o un rato en que no vas a atender. En esas horas la web no ofrece turnos.</p>
+      <form id="form-bloqueo" class="campos dos">
+        <div class="campo"><label for="b-pro">Quién</label><select id="b-pro" name="profesional_id"></select></div>
+        <div class="campo"><label for="b-motivo">Motivo <small>(opcional)</small></label><input id="b-motivo" name="motivo" maxlength="120" placeholder="Vacaciones, feriado…"></div>
+        <div class="campo"><label for="b-desde">Desde el día</label><input id="b-desde" name="desde" type="date" required></div>
+        <div class="campo"><label for="b-hasta">Hasta el día</label><input id="b-hasta" name="hasta" type="date" required></div>
+        <div class="campo"><label for="b-hdesde">Desde la hora <small>(vacío = todo el día)</small></label><input id="b-hdesde" name="horaDesde" type="time" step="300"></div>
+        <div class="campo"><label for="b-hhasta">Hasta la hora <small>(vacío = todo el día)</small></label><input id="b-hhasta" name="horaHasta" type="time" step="300"></div>
+        <p class="aviso-caja ancho" id="bloqueo-msg" role="status" hidden></p>
+        <div class="ancho"><button class="boton" type="submit">Bloquear</button></div>
+      </form>
+      <div id="bloqueos"></div>
+    </div>
+  </section>
+</main>
+<script src="/panel/panel.js" defer></script>
+</body>
+</html>

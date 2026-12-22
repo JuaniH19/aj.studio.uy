@@ -1,0 +1,16 @@
+{
+  "name": "aj-studio-uy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply aj-reservas --local && wrangler dev",
+    "test": "node --test src/",
+    "db:local": "wrangler d1 migrations apply aj-reservas --local",
+    "db:remota": "wrangler d1 migrations apply aj-reservas --remote",
+    "usuario": "node scripts/usuario.mjs",
+    "deploy": "wrangler d1 migrations apply aj-reservas --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /panel/
+Disallow: /turno
+Disallow: /api/
 
 Sitemap: https://aj-studio-uy.pages.dev/sitemap.xml

@@ -120,6 +120,45 @@
     chip?.click();
   }));
 
+  /* ---------- Reservas online ----------
+     El sistema de turnos abre cuando hay horarios y servicios con duración cargados en el panel.
+     Mientras tanto (o si la API no responde) todo sigue yendo a WhatsApp. */
+  let reservables = null;
+  const urlReserva = s => '/reservar.html' + (reservables?.has(s) ? `?servicio=${encodeURIComponent(s)}` : '');
+  function pasarAOnline(ids) {
+    reservables = new Set(ids);
+    $$('.js-online').forEach(el => { el.hidden = false; });
+    $$('.js-solo-wa').forEach(el => { el.hidden = true; });
+    $$('.lineas .boton').forEach(el => el.classList.add('boton-borde'));
+    $$('.portada .js-wa.boton-claro').forEach(el => el.classList.replace('boton-claro', 'boton-vidrio'));
+    // Tarjetas de servicios reservables y barra inferior: al asistente, en la misma pestaña
+    $$('.tarjeta .js-wa, #barra-reserva').forEach(a => {
+      if (a.dataset.servicio && !reservables.has(a.dataset.servicio)) return;
+      a.classList.remove('js-wa');
+      a.removeAttribute('target'); a.removeAttribute('rel');
+      a.href = urlReserva(a.dataset.servicio);
+    });
+    pintarBotonOnline();
+  }
+  // El botón de la sección sigue al chip elegido; "Otra consulta" o un servicio sin turnos online va solo a WhatsApp
+  function pintarBotonOnline() {
+    const b = $('#reservar-online');
+    if (!b || !reservables) return;
+    const si = reservables.has(elegido);
+    b.href = urlReserva(elegido);
+    $$('.reservar-online, .o-wa').forEach(el => { el.hidden = !si; });
+  }
+  $$('#chips [role="radio"]').forEach(c => c.addEventListener('click', pintarBotonOnline));
+  if (esInicio && 'fetch' in window) {
+    fetch('/api/config', { headers: { accept: 'application/json' } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(c => {
+        const ids = (c?.servicios || []).map(s => s.id);
+        if (c?.abierto && ids.length) pasarAOnline(ids);
+      })
+      .catch(() => {});
+  }
+
   /* ---------- Cabecera y barra de reserva ---------- */
   const cabecera = $('#cabecera');
   const barra = $('#barra-reserva');

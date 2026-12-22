@@ -88,11 +88,12 @@
       </h1>
       <p class="portada-bajada" data-pt="Unhas e olhar, pelas mãos de Andrea e Julieta." data-en="Nails, lashes and brows, by Andrea and Julieta.">Manos y mirada, de la mano de Andrea y Julieta.</p>
       <div class="acciones">
+        <a class="boton boton-claro js-online" href="/reservar.html" hidden data-pt="Agendar online" data-en="Book online">Reservá online</a>
         <a class="boton boton-claro js-wa" href="https://wa.me/59898041951" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
           <span data-pt="Agendar pelo WhatsApp" data-en="Book on WhatsApp">Reservá por WhatsApp</span>
         </a>
-        <a class="enlace" href="#servicios" data-pt="Ver serviços" data-en="See services">Ver servicios</a>
+        <a class="enlace js-solo-wa" href="#servicios" data-pt="Ver serviços" data-en="See services">Ver servicios</a>
       </div>
     </div>
   </section>
@@ -198,7 +199,8 @@
     <div class="reservar-caja">
       <p class="rotulo"><span class="num">✦</span> <span data-pt="Agenda" data-en="Booking">Reservas</span></p>
       <h2><span data-pt="Agende" data-en="Book">Reservá</span> <em data-pt="seu horário" data-en="your visit">tu turno</em></h2>
-      <p data-pt="Escolha o serviço e nos escreva pelo WhatsApp. Combinamos dia e horário com você." data-en="Choose a service and message us on WhatsApp. We’ll find a day and time with you.">Elegí el servicio y escribinos por WhatsApp. Coordinamos el día y la hora con vos.</p>
+      <p class="js-online" hidden data-pt="Escolha serviço, dia e horário online: a confirmação é na hora. Se preferir, fale com a gente pelo WhatsApp." data-en="Pick the service, day and time online and get confirmed instantly. Prefer to chat? Message us on WhatsApp.">Elegí servicio, día y hora online y queda confirmado al instante. Si preferís, escribinos por WhatsApp.</p>
+      <p class="js-solo-wa" data-pt="Escolha o serviço e nos escreva pelo WhatsApp. Combinamos dia e horário com você." data-en="Choose a service and message us on WhatsApp. We’ll find a day and time with you.">Elegí el servicio y escribinos por WhatsApp. Coordinamos el día y la hora con vos.</p>
       <div class="chips" role="radiogroup" aria-label="Servicio" data-label-pt="Serviço" data-label-en="Service" id="chips">
         <button type="button" role="radio" aria-checked="true" data-servicio="softgel">Soft gel</button>
         <button type="button" role="radio" aria-checked="false" data-servicio="kapping">Kapping</button>
@@ -207,6 +209,8 @@
         <button type="button" role="radio" aria-checked="false" data-servicio="cejas" data-pt="Sobrancelhas" data-en="Brows">Cejas</button>
         <button type="button" role="radio" aria-checked="false" data-servicio="consulta" data-pt="Outra consulta" data-en="Other question">Otra consulta</button>
       </div>
+      <p class="js-online reservar-online" hidden><a class="boton" id="reservar-online" href="/reservar.html" data-pt="Escolher dia e horário" data-en="Choose day and time">Elegir día y hora</a></p>
+      <p class="js-online o-wa" hidden data-pt="ou pelo WhatsApp" data-en="or on WhatsApp">o por WhatsApp</p>
       <div class="lineas">
         <a class="boton js-wa" data-linea="0" href="https://wa.me/59898041951" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>

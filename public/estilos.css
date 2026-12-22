@@ -249,3 +249,15 @@ h3 small { display: block; font: 400 .8rem/1.4 var(--sans); letter-spacing: .14e
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .revelar { opacity: 1; transform: none; }
 }
+
+/* Reservas online (se muestran cuando el sistema de turnos está abierto) */
+.reservar-caja > p.reservar-online { margin: 0 auto; }
+.reservar-online .boton { width: 100%; max-width: 20rem; letter-spacing: .12em; }
+.reservar-caja > p.o-wa { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin: 1.6rem auto 1rem; }
+/* WhatsApp en la portada pasa a segundo plano cuando hay reserva online */
+.portada .boton-vidrio { background: transparent; color: #fff; border-color: rgba(255,255,255,.65); }
+.portada .boton-vidrio:hover { background: rgba(255,255,255,.14); }
+@media (min-width: 960px) {
+  .portada .boton-vidrio { color: var(--cafe); border-color: var(--cafe); }
+  .portada .boton-vidrio:hover { background: var(--cafe); color: #fff; }
+}

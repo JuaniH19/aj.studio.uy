@@ -9,3 +9,9 @@
   Cache-Control: public, max-age=604800
 /video/*
   Cache-Control: public, max-age=604800
+/panel/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+/turno*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
