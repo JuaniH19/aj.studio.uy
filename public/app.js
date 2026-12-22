@@ -154,6 +154,11 @@
       .then(r => (r.ok ? r.json() : null))
       .then(c => {
         const ids = (c?.servicios || []).map(s => s.id);
+        // Si cambian un precio en el panel, las tarjetas lo muestran sin tocar el HTML
+        (c?.servicios || []).forEach(s => {
+          const p = $(`[data-precio="${s.id}"]`);
+          if (p && s.precio != null) p.textContent = '$' + Number(s.precio).toLocaleString('es-UY');
+        });
         if (c?.abierto && ids.length) pasarAOnline(ids);
       })
       .catch(() => {});
