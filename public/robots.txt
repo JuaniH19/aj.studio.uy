@@ -4,4 +4,4 @@ Disallow: /panel/
 Disallow: /turno
 Disallow: /api/
 
-Sitemap: https://aj-studio-uy.pages.dev/sitemap.xml
+Sitemap: https://aj-studio-uy.juanihermelo37.workers.dev/sitemap.xml

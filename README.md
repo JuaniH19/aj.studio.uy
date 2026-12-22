@@ -21,7 +21,7 @@ El repo está conectado a Cloudflare (Workers → aj-studio-uy → Builds): cada
 
 Desde la compu, con `npx wrangler login`, también se puede publicar con `npm run deploy` y crear usuarios con `--remote` en vez de `--sql`.
 
-La web queda en `https://aj-studio-uy.<subdominio>.workers.dev` o en un dominio propio (Workers → Settings → Domains). La imagen para compartir, el `canonical`, los datos `ld+json` y el sitemap usan `https://aj-studio-uy.pages.dev`: hay que cambiarlo por la dirección final en `index.html`, `privacidad.html`, `reservar.html`, `robots.txt` y `sitemap.xml`.
+La web queda en `https://aj-studio-uy.<subdominio>.workers.dev` o en un dominio propio (Workers → Settings → Domains). La imagen para compartir, el `canonical`, los datos `ld+json` y el sitemap usan `https://aj-studio-uy.juanihermelo37.workers.dev`: si se pasa a un dominio propio, hay que cambiarlo en `index.html`, `privacidad.html`, `reservar.html`, `robots.txt` y `sitemap.xml`.
 
 ## Probar en la compu
 
