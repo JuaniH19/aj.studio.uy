@@ -61,6 +61,7 @@
   rotulos.forEach(el => { el.dataset.labelEs ??= el.getAttribute('aria-label') || ''; });
 
   const cap = l => l[0].toUpperCase() + l.slice(1);
+  const duracion = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`;
 
   function idioma(l) {
     lang = IDIOMAS.includes(l) ? l : 'es';
@@ -157,7 +158,9 @@
         // Si cambian un precio en el panel, las tarjetas lo muestran sin tocar el HTML
         (c?.servicios || []).forEach(s => {
           const p = $(`[data-precio="${s.id}"]`);
-          if (p && s.precio != null) p.textContent = '$' + Number(s.precio).toLocaleString('es-UY');
+          if (p && s.precio != null) { p.textContent = '$' + Number(s.precio).toLocaleString('es-UY'); p.hidden = false; }
+          const d = $(`[data-duracion="${s.id}"]`);
+          if (d && s.duracion) d.textContent = duracion(s.duracion);
         });
         if (c?.abierto && ids.length) pasarAOnline(ids);
       })
@@ -170,7 +173,7 @@
   const portada = $('#inicio');
   const reservar = $('#reservar');
   if (cabecera) {
-    const marcar = () => cabecera.classList.toggle('solida', !esInicio || scrollY > 40);
+    const marcar = () => cabecera.classList.toggle('en-portada', esInicio && scrollY < 240);
     marcar();
     addEventListener('scroll', marcar, { passive: true });
   }

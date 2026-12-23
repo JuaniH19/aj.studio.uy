@@ -395,7 +395,7 @@
 
     alCambiarIdioma = () => { if (cfg) (cfg.abierto ? pintar : pintarCerrado)(); };
 
-    raiz.innerHTML = `<p class="cargando">${esc(t('verificando'))}</p>`;
+    raiz.innerHTML = `<div class="esqueleto" role="status"><span class="solo-lector">${esc(t('verificando'))}</span>${'<i></i>'.repeat(4)}</div>`;
     try { cfg = await api('/api/config'); }
     catch (e) { raiz.innerHTML = `<p class="aviso-caja error">${esc(e.message)}</p>`; return; }
     if (!cfg.abierto) return pintarCerrado();
